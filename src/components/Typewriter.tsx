@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useExperience } from '@/context/ExperienceContext';
 
 interface TypewriterProps {
   words: string[];
@@ -12,19 +13,21 @@ interface TypewriterProps {
 
 export default function Typewriter({
   words,
-  typeSpeed = 100,
-  backSpeed = 70,
-  delay = 1500,
+  typeSpeed = 85,
+  backSpeed = 50,
+  delay = 1700,
   className = '',
 }: TypewriterProps) {
+  const { reducedMotion } = useExperience();
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (reducedMotion || words.length === 0) return;
     const fullText = words[currentWordIndex];
 
-    let timer: NodeJS.Timeout;
+    let timer: ReturnType<typeof setTimeout>;
 
     if (isDeleting) {
       timer = setTimeout(() => {
@@ -44,12 +47,16 @@ export default function Typewriter({
     }
 
     return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentWordIndex, words, typeSpeed, backSpeed, delay]);
+  }, [currentText, isDeleting, currentWordIndex, words, typeSpeed, backSpeed, delay, reducedMotion]);
+
+  if (reducedMotion) {
+    return <span className={`text-titanium font-bold ${className}`}>{words[0]}</span>;
+  }
 
   return (
-    <span className={`text-accent font-bold ${className}`}>
+    <span className={`text-titanium font-bold ${className}`}>
       {currentText}
-      <span className="animate-pulse">|</span>
+      <span className="animate-pulse text-champagne-deep font-black ml-0.5">|</span>
     </span>
   );
 }

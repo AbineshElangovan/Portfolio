@@ -1,90 +1,108 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  background-color: #000000;
-  color: #ffffff;
+@layer base {
+  :root {
+    --bg-main: #FBF9F5;
+    --card-surface: #FFFFFF;
+    --gold: #C9A66B;
+    --gold-light: #DFC596;
+    --titanium: #1A1D23;
+    --slate: #475569;
+  }
+
+  html {
+    background-color: #FBF9F5;
+    color: #1A1D23;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #FBF9F5;
+    color: #1A1D23;
+    font-family: 'Arimo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(201, 166, 107, 0.28);
+    color: #1A1D23;
+  }
 }
 
-body {
-  background-color: #000000;
-  font-family: 'Roboto', sans-serif;
-  overflow-x: hidden;
+@layer utilities {
+  /* Luminous architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F3EFE8;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D9D2C5;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 166, 107, 0.35);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C9A66B;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Luminous Luxury Frosted Surface */
+  .luxury-surface-white {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(251, 249, 245, 0.84) 100%);
+    border: 1px solid rgba(233, 227, 216, 0.85);
+    box-shadow: 0 16px 45px rgba(26, 29, 35, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+  }
+
+  .luxury-border-light {
+    border: 1px solid rgba(201, 166, 107, 0.32);
+  }
+
+  .luxury-gold-text {
+    background: linear-gradient(135deg, #1A1D23 0%, #8D6E3B 48%, #C9A66B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-shimmer-text {
+    background: linear-gradient(135deg, #A88243 0%, #C9A66B 50%, #7A5B2B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
-/* Custom scrollbar matching original style */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #00e5ff;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #000000;
+:focus-visible {
+  outline: 2px solid #C9A66B;
+  outline-offset: 3px;
 }
 
-.font-ubuntu {
-  font-family: 'Ubuntu', sans-serif;
-}
-
-.font-poppins {
-  font-family: 'Poppins', sans-serif;
-}
-
-.font-roboto {
-  font-family: 'Roboto', sans-serif;
-}
-
-/* Section heading underline style */
-.title-underline {
-  position: relative;
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 600;
-  margin-bottom: 3.75rem;
-  padding-bottom: 1.25rem;
-  font-family: 'Ubuntu', sans-serif;
-}
-
-.title-underline::before {
-  content: "";
-  position: absolute;
-  bottom: 0px;
-  left: 50%;
-  width: 180px;
-  height: 3px;
-  background: #ffffff;
-  transform: translateX(-50%);
-}
-
-.title-underline::after {
-  content: attr(data-sub);
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  font-size: 1.1rem;
-  color: #00e5ff;
-  padding: 0 8px;
-  background: #000000;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.title-dark::after {
-  background: #111111;
-}
-
-.title-black::before {
-  background: #000000;
-}
-
-.title-black::after {
-  background: #000000;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
