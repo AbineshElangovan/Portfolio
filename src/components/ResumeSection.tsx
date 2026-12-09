@@ -18,16 +18,24 @@ import {
   BookOpen,
   Briefcase,
   Layers,
+  ArrowUpRight,
 } from 'lucide-react';
 import { PORTFOLIO_DATA, CertificateItem } from '@/data/portfolioData';
+import { useExperience } from '@/context/ExperienceContext';
 import MagneticButton from './MagneticButton';
 import CertificateModal from './CertificateModal';
 
 export default function ResumeSection() {
+  const { setModalState } = useExperience();
   const [expandedPdf, setExpandedPdf] = useState(false);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
   const [activeResumeTab, setActiveResumeTab] = useState<'summary' | 'experience' | 'education'>('summary');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setModalState('resume-pdf', expandedPdf);
+    return () => setModalState('resume-pdf', false);
+  }, [expandedPdf, setModalState]);
 
   useEffect(() => {
     if (!expandedPdf) return;
@@ -78,16 +86,16 @@ export default function ResumeSection() {
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-champagne-light via-champagne to-champagne-deep text-white font-semibold text-sm shadow-gold-glow hover:shadow-[0_8px_30px_rgba(201,166,107,0.4)] transition-all"
             >
               <Download size={16} />
-              <span>Download PDF (224 KB)</span>
+              <span>Download Résumé</span>
             </MagneticButton>
           </div>
         </div>
 
         {/* Innovative Interactive CV Sheet & Education Dossier */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Interactive Document Sheet Preview */}
           <div className="lg:col-span-6 flex">
-            <div className="w-full luxury-surface-white rounded-3xl p-6 sm:p-7 space-y-4 border border-sand shadow-pearl-lg flex flex-col justify-between">
+            <div className="w-full h-full luxury-surface-white rounded-3xl p-6 sm:p-7 space-y-4 border border-sand shadow-pearl-lg flex flex-col justify-between">
               {/* Document Header Bar */}
               <div className="flex items-center justify-between border-b border-sand pb-3.5">
                 <div className="flex items-center gap-2.5">
@@ -263,10 +271,13 @@ export default function ResumeSection() {
                 <button
                   type="button"
                   onClick={() => setExpandedPdf(true)}
-                  className="text-champagne-deep font-semibold hover:underline inline-flex items-center gap-1"
+                  className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-champagne/15 border border-champagne/40 text-xs sm:text-sm font-mono font-semibold text-champagne-deep hover:bg-gradient-to-r hover:from-champagne-light hover:via-champagne hover:to-champagne-deep hover:text-white transition-all shadow-pearl-sm"
                 >
                   <span>Open Interactive PDF</span>
-                  <span>&rarr;</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </button>
               </div>
             </div>
@@ -274,15 +285,12 @@ export default function ResumeSection() {
 
           {/* Right: Academic Distinctions & Institutional Dossier */}
           <div className="lg:col-span-6 flex">
-            <div className="w-full luxury-surface-white rounded-3xl p-6 sm:p-7 space-y-4 border border-sand shadow-pearl-sm flex flex-col justify-between">
+            <div className="w-full h-full luxury-surface-white rounded-3xl p-6 sm:p-7 space-y-4 border border-sand shadow-pearl-sm flex flex-col justify-between">
               <div className="flex items-center justify-between border-b border-sand pb-3.5">
                 <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-champagne-deep font-semibold">
                   <GraduationCap size={18} />
                   <span>Academic Honors &amp; Degree Foundations</span>
                 </div>
-                <span className="text-[11px] font-mono text-slate-muted">
-                  Formal Qualifications
-                </span>
               </div>
 
               <div className="space-y-4">
@@ -337,9 +345,6 @@ export default function ResumeSection() {
               <Award size={16} />
               <span>Professional Certifications &amp; Accreditations</span>
             </div>
-            <span className="font-mono text-[11px] text-slate-muted">
-              Click any certificate to inspect high-resolution credential badge
-            </span>
           </div>
 
           {/* Single Line (1 2 3 4) Animated Grid across full width with equal height cards */}
@@ -384,10 +389,14 @@ export default function ResumeSection() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-sand/60 flex items-center justify-between text-[10px] font-mono text-slate-muted">
+                <div className="pt-2.5 border-t border-sand/60 flex items-center justify-between text-xs font-mono text-slate-muted">
                   <span>{cert.date}</span>
-                  <span className="text-champagne-deep font-semibold group-hover:underline">
-                    View &rarr;
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-champagne-deep font-semibold text-xs group-hover:bg-gradient-to-r group-hover:from-champagne-light group-hover:via-champagne group-hover:to-champagne-deep group-hover:text-white transition-all shadow-xs">
+                    <span>View</span>
+                    <ArrowUpRight
+                      size={14}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </span>
                 </div>
               </motion.button>
@@ -404,6 +413,7 @@ export default function ResumeSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setExpandedPdf(false)}
+            data-lenis-prevent
             className="fixed inset-0 z-[1100] bg-titanium/80 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
             role="dialog"
             aria-modal="true"

@@ -11,7 +11,26 @@ export default function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { reducedMotion } = useExperience();
+  const { reducedMotion, isModalOpen } = useExperience();
+
+  useEffect(() => {
+    const lenisInstance = (window as unknown as { __lenis?: Lenis }).__lenis;
+    if (isModalOpen) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      lenisInstance?.stop();
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisInstance?.start();
+    }
+
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisInstance?.start();
+    };
+  }, [isModalOpen]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

@@ -33,9 +33,6 @@ export default function AboutSection() {
               About <span className="italic luxury-gold-text">Abinesh Elangovan</span>
             </h2>
           </div>
-          <p className="text-slate-muted text-sm sm:text-base max-w-md leading-relaxed font-sans">
-            {PORTFOLIO_DATA.about.headline}
-          </p>
         </div>
 
         {/* Top Aligned Grid: Executive Profile Dossier + Narrative Pillars */}
@@ -197,7 +194,7 @@ export default function AboutSection() {
                       <h3 className="font-serif text-2xl sm:text-3xl text-titanium">
                         Shopify Development &amp; Full-Stack Engineering
                       </h3>
-                      <p className="text-slate-dark leading-relaxed text-sm sm:text-base font-sans">
+                      <p className="text-slate-dark leading-relaxed text-sm sm:text-base font-sans whitespace-pre-line space-y-3">
                         {PORTFOLIO_DATA.about.careerJourney}
                       </p>
                     </motion.div>

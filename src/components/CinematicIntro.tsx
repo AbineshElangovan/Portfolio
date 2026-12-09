@@ -12,14 +12,15 @@ export default function CinematicIntro() {
 
   useEffect(() => {
     if (introDone) return;
+    setPhase('monogram');
     if (reducedMotion) {
       completeIntro();
       return;
     }
 
-    const t1 = setTimeout(() => setPhase('typography'), 950);
-    const t2 = setTimeout(() => setPhase('reveal'), 2250);
-    const t3 = setTimeout(() => completeIntro(), 2950);
+    const t1 = setTimeout(() => setPhase('typography'), 800);
+    const t2 = setTimeout(() => setPhase('reveal'), 2000);
+    const t3 = setTimeout(() => completeIntro(), 2650);
 
     return () => {
       clearTimeout(t1);

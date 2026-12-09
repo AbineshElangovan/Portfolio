@@ -32,6 +32,11 @@ const SkillsSection = dynamic(
   { ssr: false }
 );
 
+const BackToTop = dynamic(
+  () => import('@/components/BackToTop'),
+  { ssr: false }
+);
+
 export default function Home() {
   return (
     <ExperienceProvider>
@@ -40,6 +45,7 @@ export default function Home() {
           <AmbientUniverseCanvas />
           <CustomCursor />
           <CinematicIntro />
+          <BackToTop />
 
           <div className="relative z-10">
             <Navbar />

@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { X, Award } from 'lucide-react';
 import { CertificateItem } from '@/data/portfolioData';
+import { useExperience } from '@/context/ExperienceContext';
 
 interface CertificateModalProps {
   certificate: CertificateItem | null;
@@ -14,6 +15,13 @@ export default function CertificateModal({
   certificate,
   onClose,
 }: CertificateModalProps) {
+  const { setModalState } = useExperience();
+
+  useEffect(() => {
+    setModalState('certificate', Boolean(certificate));
+    return () => setModalState('certificate', false);
+  }, [certificate, setModalState]);
+
   useEffect(() => {
     if (!certificate) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -27,6 +35,7 @@ export default function CertificateModal({
 
   return (
     <div
+      data-lenis-prevent
       className="fixed inset-0 z-[1100] bg-obsidian/92 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8"
       onClick={onClose}
       role="dialog"

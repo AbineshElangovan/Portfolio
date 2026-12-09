@@ -18,6 +18,7 @@ import {
   Sliders,
 } from 'lucide-react';
 import { PORTFOLIO_DATA, ProjectCaseStudy } from '@/data/portfolioData';
+import { useExperience } from '@/context/ExperienceContext';
 import ProjectShowroomCanvas from './three/ProjectShowroomCanvas';
 import MagneticButton from './MagneticButton';
 
@@ -256,6 +257,7 @@ function InteractiveDemoWidget({ demoType }: { demoType: ProjectCaseStudy['demoT
 }
 
 export default function ProjectsSection() {
+  const { setModalState } = useExperience();
   const projects = PORTFOLIO_DATA.projects;
   const [activeIndex, setActiveIndex] = useState(0);
   const [modalProjectIndex, setModalProjectIndex] = useState<number | null>(null);
@@ -264,6 +266,11 @@ export default function ProjectsSection() {
 
   const activeProject = projects[activeIndex];
   const modalProject = modalProjectIndex !== null ? projects[modalProjectIndex] : null;
+
+  useEffect(() => {
+    setModalState('project-case-study', modalProjectIndex !== null);
+    return () => setModalState('project-case-study', false);
+  }, [modalProjectIndex, setModalState]);
 
   useEffect(() => {
     if (modalProjectIndex === null) return;
@@ -468,6 +475,7 @@ export default function ProjectsSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setModalProjectIndex(null)}
+            data-lenis-prevent
             className="fixed inset-0 z-[1100] bg-titanium/80 backdrop-blur-xl overflow-y-auto p-4 sm:p-8"
             role="dialog"
             aria-modal="true"

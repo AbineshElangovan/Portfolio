@@ -31,6 +31,8 @@ interface ExperienceContextValue {
   completeIntro: () => void;
   replayIntro: () => void;
   navigateToSection: (id: SectionId) => void;
+  isModalOpen: boolean;
+  setModalState: (id: string, open: boolean) => void;
   // Global normalized cursor coordinates: [-1 to 1]
   globalPointer: { x: number; y: number };
 }
@@ -49,7 +51,19 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
   const [webglSupported, setWebglSupported] = useState(true);
   const [qualityTier, setQualityTier] = useState<'high' | 'medium' | 'low'>('high');
   const [introDone, setIntroDone] = useState(false);
+  const [openModalIds, setOpenModalIds] = useState<string[]>([]);
   const [globalPointer, setGlobalPointer] = useState({ x: 0, y: 0 });
+
+  const setModalState = useCallback((id: string, open: boolean) => {
+    setOpenModalIds((prev) => {
+      if (open) {
+        return prev.includes(id) ? prev : [...prev, id];
+      }
+      return prev.filter((item) => item !== id);
+    });
+  }, []);
+
+  const isModalOpen = openModalIds.length > 0;
 
   useEffect(() => {
     const onMouseMove = (e: MouseEvent) => {
@@ -91,14 +105,9 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       setQualityTier('low');
     }
 
-    // Returning visitors skip the intro automatically
-    try {
-      const seen = window.localStorage.getItem(INTRO_STORAGE_KEY);
-      if (seen === '1' || mq.matches) {
-        setIntroDone(true);
-      }
-    } catch {
-      // Ignore storage failures
+    // Only skip intro automatically if user prefers reduced motion
+    if (mq.matches) {
+      setIntroDone(true);
     }
 
     // Disable custom cursor on coarse pointers (touch devices)
@@ -231,6 +240,8 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
         completeIntro,
         replayIntro,
         navigateToSection,
+        isModalOpen,
+        setModalState,
         globalPointer,
       }}
     >

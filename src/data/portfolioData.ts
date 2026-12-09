@@ -10,7 +10,8 @@ export type SkillCategoryId =
   | 'all'
   | 'frontend'
   | 'backend'
-  | 'databases';
+  | 'databases'
+  | 'cloud';
 
 export interface SkillNode {
   id: string;
@@ -19,6 +20,7 @@ export interface SkillNode {
   categoryLabel: string;
   tagline: string;
   description: string;
+  badge?: 'PRODUCTION' | 'CORE' | 'CERTIFIED' | 'FRAMEWORK' | 'INFRASTRUCTURE';
   usedIn: string[];
   connections: string[];
   accent: 'gold' | 'platinum' | 'sand';
@@ -89,9 +91,9 @@ export const PORTFOLIO_DATA = {
     tagline:
       'Full Stack Developer skilled in frontend and backend development, Shopify integrations, and database management, with a focus on building scalable, efficient, and user-friendly web applications.',
     heroIntro:
-      'Full Stack Developer at YSInnovation, Coimbatore engineering production web applications, Shopify-based inventory management solutions, and scalable database architectures using Next.js, React.js, TypeScript, GraphQL, Prisma ORM, PostgreSQL, Neon DB, and AWS.',
+      'At YSInnovation, I architect multi-store Shopify inventory engines, real-time webhook pipelines, and automated SKU workflows — turning complex commerce operations into fast, type-safe Next.js & PostgreSQL software.',
     location: 'Velayutham Palayam, Karur, Tamil Nadu, India',
-    availability: 'Ready to Join • Senior Developer',
+    availability: 'Available for Opportunities • Ready to Join',
     email: 'e.abineshabi99@gmail.com',
     phone: '+91 7339121724',
     whatsappUrl: 'https://api.whatsapp.com/send?phone=7339121724',
@@ -143,7 +145,7 @@ export const PORTFOLIO_DATA = {
   about: {
     headline: 'Full Stack Developer skilled in frontend & backend development, Shopify integrations, and database management.',
     careerJourney:
-      'I am a Full Stack Developer at YSInnovation, Coimbatore, developing Shopify-based inventory management solutions, multi-store product and inventory synchronization, and automated SKU generation using Next.js, React.js, TypeScript, Shopify GraphQL Admin API, Prisma ORM, PostgreSQL, and Neon DB. I also integrate AWS services including Amplify, SES, and IAM (with exposure to SQS, S3, EC2, and Elastic Beanstalk). I completed an intensive Python Full Stack internship at QSpiders, a Web Development internship at Radiant IT Solutions, and hold a B.E. in Computer Science & Engineering from V.S.B Engineering College (8.22 CGPA) and an autonomous Diploma from Seshasayee Institute of Technology (79.36%).',
+      'As a Full Stack Developer at YSInnovation, Coimbatore, I engineer enterprise Shopify inventory systems, multi-store product synchronization engines, and high-performance web applications using Next.js, React.js, TypeScript, and the Shopify GraphQL Admin API.\n\nMy background spans end-to-end data architectures with Prisma ORM, PostgreSQL, and Neon DB, paired with AWS cloud deployments. Backed by intensive Python Full Stack training from QSpiders and an 8.22 CGPA B.E. in Computer Science & Engineering, I focus on software that is fast, type-safe, and business-critical.',
     philosophy:
       'Every millisecond of latency, every database transaction, and every user workflow reflects respect for the user. I favor scalable architectures, clean type contracts, and intuitive, robust web applications.',
     interests: [
@@ -158,7 +160,7 @@ export const PORTFOLIO_DATA = {
       'Shopify: Shopify GraphQL & Admin API, Pre-Orders, Back-in-Stock & Automated SKU',
       'Database & ORM: PostgreSQL, Prisma ORM, Neon DB, Oracle SQL & SQLite',
       'Cloud & AWS: AWS Amplify, SES, IAM, S3, SQS, EC2, Elastic Beanstalk & Vercel',
-      'Python & Networking: Python OOP, Exception Handling, Data Structures, OSI & TCP/IP Models',
+      'Python & Backend Logic: Python OOP, Exception Handling, Data Structures & REST APIs',
     ],
     achievements: [
       'Full Stack Developer — YSInnovation, Coimbatore (Shopify, Next.js, GraphQL, Neon DB & AWS)',
@@ -169,22 +171,24 @@ export const PORTFOLIO_DATA = {
   },
 
   skillCategories: [
-    { id: 'all' as SkillCategoryId, label: 'All Skills' },
-    { id: 'frontend' as SkillCategoryId, label: 'Frontend' },
+    { id: 'frontend' as SkillCategoryId, label: 'Frontend Engineering' },
     { id: 'backend' as SkillCategoryId, label: 'Backend & Shopify' },
     { id: 'databases' as SkillCategoryId, label: 'Databases & ORM' },
+    { id: 'cloud' as SkillCategoryId, label: 'Cloud & Infrastructure' },
   ],
 
   // Core technical capabilities and engineering competencies
   skills: [
+    // --- PILLAR 01: FRONTEND ENGINEERING ---
     {
       id: 'nextjs',
       name: 'Next.js',
       category: 'frontend',
-      categoryLabel: 'Frontend',
-      tagline: 'App Router & Production React',
+      categoryLabel: 'Frontend Engineering',
+      tagline: 'App Router & Production SSR',
+      badge: 'PRODUCTION',
       description:
-        'Primary framework for engineering high-performance storefronts, server-rendered portals, and responsive web applications.',
+        'Primary framework for engineering high-performance storefronts, server-rendered portals, and responsive web applications at YSInnovation.',
       usedIn: ['Shopify Storefront', 'CoreLink EMS', 'Personal Portfolio'],
       connections: ['react', 'typescript', 'tailwind', 'prisma'],
       accent: 'gold',
@@ -193,10 +197,11 @@ export const PORTFOLIO_DATA = {
       id: 'react',
       name: 'React.js',
       category: 'frontend',
-      categoryLabel: 'Frontend',
-      tagline: 'Component Systems & Interactive UI',
+      categoryLabel: 'Frontend Engineering',
+      tagline: 'Component Architecture & Interactive UI',
+      badge: 'PRODUCTION',
       description:
-        'Building dynamic component hierarchies, custom hooks, and state management for scalable web products.',
+        'Building dynamic component hierarchies, custom hooks, and state management for scalable commercial web products.',
       usedIn: ['Shopify Storefront', 'CoreLink EMS', 'Interactive Web Portals'],
       connections: ['nextjs', 'typescript', 'javascript', 'tailwind'],
       accent: 'platinum',
@@ -205,8 +210,9 @@ export const PORTFOLIO_DATA = {
       id: 'typescript',
       name: 'TypeScript',
       category: 'frontend',
-      categoryLabel: 'Frontend',
+      categoryLabel: 'Frontend Engineering',
       tagline: 'Type-Safe Web Architecture',
+      badge: 'PRODUCTION',
       description:
         'Strict type contracts shared across UI components, API endpoints, and database models to prevent runtime bugs.',
       usedIn: ['CoreLink EMS', 'Shopify Storefront', 'Personal Portfolio'],
@@ -214,11 +220,25 @@ export const PORTFOLIO_DATA = {
       accent: 'gold',
     },
     {
+      id: 'tailwind',
+      name: 'Tailwind CSS',
+      category: 'frontend',
+      categoryLabel: 'Frontend Engineering',
+      tagline: 'Utility Tokens & Fluid Layouts',
+      badge: 'CORE',
+      description:
+        'Rapid, consistent design system implementation, responsive breakpoints, and modern clean aesthetics.',
+      usedIn: ['CoreLink EMS', 'Shopify Storefront', 'Personal Portfolio'],
+      connections: ['nextjs', 'react'],
+      accent: 'platinum',
+    },
+    {
       id: 'javascript',
       name: 'JavaScript',
       category: 'frontend',
-      categoryLabel: 'Frontend',
+      categoryLabel: 'Frontend Engineering',
       tagline: 'Modern ES6+ Logic & DOM Scripting',
+      badge: 'CORE',
       description:
         'Asynchronous data fetching, browser events, interactive widgets, and client-side logic.',
       usedIn: ['React & SQLite E-Commerce', 'Interactive Portals'],
@@ -229,47 +249,40 @@ export const PORTFOLIO_DATA = {
       id: 'htmlcss',
       name: 'HTML5 & CSS3',
       category: 'frontend',
-      categoryLabel: 'Frontend',
+      categoryLabel: 'Frontend Engineering',
       tagline: 'Semantic Markup & Responsive Systems',
+      badge: 'CORE',
       description:
         'Clean semantic HTML structures, modern CSS Grid/Flexbox layouts, and accessible cross-browser styling.',
       usedIn: ['React & SQLite E-Commerce', 'Personal Portfolio'],
       connections: ['javascript', 'tailwind'],
       accent: 'sand',
     },
-    {
-      id: 'tailwind',
-      name: 'Tailwind CSS',
-      category: 'frontend',
-      categoryLabel: 'Frontend',
-      tagline: 'Utility Design Tokens & Fluid Layouts',
-      description:
-        'Rapid, consistent design system implementation, responsive breakpoints, and modern clean aesthetics.',
-      usedIn: ['CoreLink EMS', 'Shopify Storefront', 'Personal Portfolio'],
-      connections: ['nextjs', 'react'],
-      accent: 'platinum',
-    },
+
+    // --- PILLAR 02: BACKEND & SHOPIFY COMMERCE ---
     {
       id: 'shopify',
-      name: 'Shopify',
+      name: 'Shopify Platform',
       category: 'backend',
       categoryLabel: 'Backend & Shopify',
-      tagline: 'Custom Storefronts & Commerce Solutions',
+      tagline: 'Storefronts, Sync & Commerce Engine',
+      badge: 'PRODUCTION',
       description:
-        'Production e-commerce development at YS Innovation: custom storefronts, GraphQL Storefront API integrations, and inventory synchronization.',
-      usedIn: ['Shopify E-Commerce Storefront'],
+        'Production e-commerce development at YSInnovation: multi-store product and inventory synchronization, pre-orders, back-in-stock alerts, and automated SKU generation.',
+      usedIn: ['Shopify Multi-Store Inventory Management'],
       connections: ['graphql', 'nextjs', 'postgresql', 'prisma'],
       accent: 'gold',
     },
     {
       id: 'graphql',
-      name: 'GraphQL',
+      name: 'GraphQL Admin API',
       category: 'backend',
       categoryLabel: 'Backend & Shopify',
       tagline: 'Storefront & Admin API Queries',
+      badge: 'PRODUCTION',
       description:
-        'Writing lean, strongly typed queries and mutations against Shopify APIs to optimize storefront load times.',
-      usedIn: ['Shopify E-Commerce Storefront'],
+        'Writing lean, strongly typed queries and mutations against Shopify APIs to optimize storefront load times and inventory operations.',
+      usedIn: ['Shopify Multi-Store Inventory Management'],
       connections: ['shopify', 'nextjs', 'typescript'],
       accent: 'sand',
     },
@@ -279,22 +292,52 @@ export const PORTFOLIO_DATA = {
       category: 'backend',
       categoryLabel: 'Backend & Shopify',
       tagline: 'Object-Oriented Programming & Problem Solving',
+      badge: 'CORE',
       description:
-        'Python object-oriented programming for backend scripting, automation, diagnostic tools, and algorithmic tasks.',
-      usedIn: ['Backend Diagnostics', 'Academic Systems'],
-      connections: ['sql', 'networking'],
+        'Python object-oriented programming for backend scripting, automation, diagnostic tools, and algorithmic problem solving.',
+      usedIn: ['QSpiders Full Stack Training', 'Backend Diagnostics', 'Academic Systems'],
+      connections: ['django', 'sql', 'restapi'],
       accent: 'gold',
     },
+    {
+      id: 'django',
+      name: 'Django Framework',
+      category: 'backend',
+      categoryLabel: 'Backend & Shopify',
+      tagline: 'Server-Side MVC & REST Architecture',
+      badge: 'FRAMEWORK',
+      description:
+        'Python-based web framework development learned and implemented at QSpiders for server-side logic, routing, and ORM modeling.',
+      usedIn: ['QSpiders Python Full Stack Internship'],
+      connections: ['python', 'restapi', 'sql'],
+      accent: 'platinum',
+    },
+    {
+      id: 'restapi',
+      name: 'RESTful APIs',
+      category: 'backend',
+      categoryLabel: 'Backend & Shopify',
+      tagline: 'Endpoint Design & Webhook Pipelines',
+      badge: 'CORE',
+      description:
+        'Designing and integrating HTTP REST APIs, Shopify webhooks, and asynchronous payload handlers for real-time inventory updates.',
+      usedIn: ['Shopify Webhook Integrations', 'CoreLink EMS API'],
+      connections: ['nextjs', 'python', 'shopify'],
+      accent: 'sand',
+    },
+
+    // --- PILLAR 03: DATABASES & DATA PERSISTENCE ---
     {
       id: 'postgresql',
       name: 'PostgreSQL',
       category: 'databases',
       categoryLabel: 'Databases & ORM',
       tagline: 'Relational Schemas & ACID Transactions',
+      badge: 'PRODUCTION',
       description:
-        'Structured database design, relational joins, constraints, and data persistence for enterprise web applications.',
+        'Structured database design, relational joins, constraints, and data persistence for enterprise web applications at YSInnovation.',
       usedIn: ['Shopify Storefront Sync', 'CoreLink EMS'],
-      connections: ['prisma', 'sql', 'nextjs'],
+      connections: ['prisma', 'neondb', 'nextjs'],
       accent: 'gold',
     },
     {
@@ -303,11 +346,25 @@ export const PORTFOLIO_DATA = {
       category: 'databases',
       categoryLabel: 'Databases & ORM',
       tagline: 'Type-Safe Data Access Layer',
+      badge: 'PRODUCTION',
       description:
-        'Declarative database schemas and type-safe query builders connecting Next.js server actions to PostgreSQL.',
+        'Declarative database schemas and type-safe query builders connecting Next.js server actions to PostgreSQL and Neon DB.',
       usedIn: ['Shopify Storefront', 'CoreLink EMS'],
-      connections: ['postgresql', 'typescript', 'nextjs'],
+      connections: ['postgresql', 'neondb', 'typescript', 'nextjs'],
       accent: 'platinum',
+    },
+    {
+      id: 'neondb',
+      name: 'Neon DB',
+      category: 'databases',
+      categoryLabel: 'Databases & ORM',
+      tagline: 'Serverless Cloud PostgreSQL',
+      badge: 'PRODUCTION',
+      description:
+        'Serverless PostgreSQL architecture utilized for scalable cloud databases, automated scaling, and branch-driven development workflows.',
+      usedIn: ['Shopify Multi-Store Inventory Management'],
+      connections: ['postgresql', 'prisma', 'nextjs'],
+      accent: 'gold',
     },
     {
       id: 'sql',
@@ -315,10 +372,65 @@ export const PORTFOLIO_DATA = {
       category: 'databases',
       categoryLabel: 'Databases & ORM',
       tagline: 'Relational Queries & IBM Certified',
+      badge: 'CERTIFIED',
       description:
         'Complex relational querying, data normalization, joins, and table schema design certified by IBM.',
-      usedIn: ['Enterprise Data Systems', 'Academic Projects'],
+      usedIn: ['Enterprise Data Systems', 'QSpiders SQL Modules'],
       connections: ['postgresql', 'python'],
+      accent: 'sand',
+    },
+    {
+      id: 'sqlite',
+      name: 'SQLite',
+      category: 'databases',
+      categoryLabel: 'Databases & ORM',
+      tagline: 'Embedded Lightweight Databases',
+      badge: 'CORE',
+      description:
+        'Local database storage and zero-configuration relational persistence for standalone applications and prototypes.',
+      usedIn: ['React & SQLite E-Commerce Platform'],
+      connections: ['sql', 'javascript'],
+      accent: 'sand',
+    },
+
+    // --- PILLAR 04: CLOUD & INFRASTRUCTURE ---
+    {
+      id: 'aws',
+      name: 'AWS Cloud Services',
+      category: 'cloud',
+      categoryLabel: 'Cloud & Infrastructure',
+      tagline: 'Amplify, SES, IAM, S3 & EC2',
+      badge: 'PRODUCTION',
+      description:
+        'Production cloud integration at YSInnovation using AWS Amplify, SES for notifications, IAM access controls, with working exposure to S3, SQS, and EC2.',
+      usedIn: ['Shopify Multi-Store Inventory Management'],
+      connections: ['nextjs', 'vercel', 'postgresql'],
+      accent: 'gold',
+    },
+    {
+      id: 'vercel',
+      name: 'Vercel Platform',
+      category: 'cloud',
+      categoryLabel: 'Cloud & Infrastructure',
+      tagline: 'Edge Deployment & Serverless CI/CD',
+      badge: 'PRODUCTION',
+      description:
+        'Continuous integration, edge serverless runtime deployment, automated previews, and global performance optimization.',
+      usedIn: ['Shopify Multi-Store Inventory Management', 'Personal Portfolio'],
+      connections: ['nextjs', 'github'],
+      accent: 'platinum',
+    },
+    {
+      id: 'git',
+      name: 'Git & GitHub',
+      category: 'cloud',
+      categoryLabel: 'Cloud & Infrastructure',
+      tagline: 'Version Control & Team Collaboration',
+      badge: 'CORE',
+      description:
+        'Branching strategies, pull request workflows, merge conflict resolution, and collaborative software delivery.',
+      usedIn: ['All Production Repositories & Open Source'],
+      connections: ['vercel', 'nextjs'],
       accent: 'sand',
     },
   ] as SkillNode[],

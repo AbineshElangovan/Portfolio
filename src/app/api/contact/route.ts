@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
+import nodemailer from 'nodemailer';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -22,6 +23,15 @@ interface ContactPayload {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 // In-memory fallback log ensuring submissions never fail with 500
 const memoryInbox: unknown[] = [];
@@ -67,9 +77,50 @@ export async function POST(req: NextRequest) {
 
     let deliveredVia = 'persisted-inbox';
 
-    // 1. If RESEND_API_KEY is configured, forward real email
-    const resendKey = process.env.RESEND_API_KEY;
-    if (resendKey) {
+    // 1. If Gmail SMTP credentials are configured, send directly via Gmail
+    const gmailUser = process.env.GMAIL_USER;
+    const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+    const contactToEmail = process.env.CONTACT_TO_EMAIL || gmailUser || 'e.abineshabi99@gmail.com';
+
+    if (gmailUser && gmailAppPassword) {
+      try {
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: gmailUser,
+            pass: gmailAppPassword.replace(/\s+/g, ''),
+          },
+        });
+
+        await transporter.sendMail({
+          from: `"Portfolio Contact — ${name.replace(/"/g, '')}" <${gmailUser}>`,
+          to: contactToEmail,
+          replyTo: `${name.replace(/"/g, '')} <${email}>`,
+          subject: `[Portfolio] ${record.subject} — ${name}`,
+          text: `New Portfolio Inquiry\n\nFrom: ${name} <${email}>\nSubject: ${record.subject}\nReceived: ${record.receivedAt}\n\nMessage:\n${message}`,
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #E5DCCD; border-radius: 12px; overflow: hidden; background: #FAF8F4;">
+              <div style="background: #1B2027; color: #FAF8F4; padding: 20px 24px;">
+                <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #C9A66B;">New Portfolio Inquiry</div>
+                <h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 600;">${escapeHtml(record.subject)}</h2>
+              </div>
+              <div style="padding: 24px; color: #1B2027; line-height: 1.6;">
+                <p style="margin: 0 0 8px;"><strong>Name:</strong> ${escapeHtml(name)}</p>
+                <p style="margin: 0 0 8px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #92713D;">${escapeHtml(email)}</a></p>
+                <p style="margin: 0 0 16px;"><strong>Received:</strong> ${escapeHtml(record.receivedAt)}</p>
+                <div style="padding: 16px; background: #FFFFFF; border: 1px solid #E5DCCD; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(message)}</div>
+              </div>
+            </div>
+          `,
+        });
+
+        deliveredVia = 'gmail-smtp';
+      } catch (err) {
+        console.error('Gmail SMTP dispatch failed:', err);
+      }
+    } else if (process.env.RESEND_API_KEY) {
+      // 2. Fallback to Resend if configured
+      const resendKey = process.env.RESEND_API_KEY;
       try {
         const emailRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
@@ -79,7 +130,7 @@ export async function POST(req: NextRequest) {
           },
           body: JSON.stringify({
             from: process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>',
-            to: [process.env.CONTACT_TO_EMAIL || 'e.abineshabi99@gmail.com'],
+            to: [contactToEmail],
             reply_to: email,
             subject: `[Portfolio] ${record.subject} — ${name}`,
             text: `From: ${name} <${email}>\nSubject: ${record.subject}\n\n${message}`,

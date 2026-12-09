@@ -26,6 +26,7 @@ export default function Navbar() {
     customCursorEnabled,
     setCustomCursorEnabled,
     replayIntro,
+    isModalOpen,
   } = useExperience();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,6 +62,8 @@ export default function Navbar() {
     navigateToSection(id);
   };
 
+  if (isModalOpen) return null;
+
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4 pointer-events-none">
@@ -80,15 +83,19 @@ export default function Navbar() {
               ariaLabel="Return to top — Abinesh Elangovan"
               className="flex items-center gap-3 group text-left"
             >
-              <span className="w-9 h-9 rounded-full border border-champagne/60 bg-gradient-to-tr from-porcelain to-white flex items-center justify-center font-serif text-sm font-semibold text-champagne-deep shadow-pearl-sm group-hover:border-champagne transition-colors">
-                {PORTFOLIO_DATA.identity.monogram}
+              <span className="w-9 h-9 rounded-full border border-champagne/60 bg-slate-900 overflow-hidden shadow-pearl-sm group-hover:border-champagne transition-colors shrink-0">
+                <img
+                  src={PORTFOLIO_DATA.identity.portrait}
+                  alt={PORTFOLIO_DATA.identity.fullName}
+                  className="w-full h-full object-cover [object-position:50%_15%]"
+                />
               </span>
               <span className="hidden sm:flex flex-col leading-none">
-                <span className="font-serif text-base font-semibold tracking-wide text-titanium">
+                <span className="font-serif text-base font-semibold tracking-wide text-titanium whitespace-nowrap">
                   Abinesh <span className="text-champagne-deep italic">Elangovan</span>
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-muted mt-0.5">
-                  Full-Stack &bull; Shopify Developer
+                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-muted mt-0.5 whitespace-nowrap">
+                  Full-Stack &bull; Shopify
                 </span>
               </span>
             </MagneticButton>

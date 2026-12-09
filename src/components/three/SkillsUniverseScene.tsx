@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Float, Billboard, Text, RoundedBox } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import { RotateCcw, Orbit as OrbitIcon, Sparkles } from 'lucide-react';
+import { RotateCcw, Cpu, Sparkles } from 'lucide-react';
 import { SkillNode, SkillCategoryId } from '@/data/portfolioData';
 import { useExperience } from '@/context/ExperienceContext';
 
@@ -30,14 +30,14 @@ const ORBIT_CONFIGS: OrbitRingConfig[] = [
     radius: 4.2,
     rotation: [-0.28, 0.22, -0.16],
     speed: -0.17,
-    skillIds: ['shopify', 'graphql', 'javascript', 'htmlcss'],
+    skillIds: ['shopify', 'graphql', 'python', 'aws'],
   },
   {
     id: 'orbit-data',
     radius: 5.6,
     rotation: [0.22, -0.32, 0.18],
     speed: 0.14,
-    skillIds: ['prisma', 'postgresql', 'python', 'sql'],
+    skillIds: ['prisma', 'postgresql', 'neondb', 'sql'],
   },
 ];
 
@@ -284,7 +284,7 @@ function GalaxyScene({
           </mesh>
           {/* Central Monogram Tag */}
           <Billboard position={[0, 0.72, 0]}>
-            <RoundedBox args={[1.5, 0.32, 0.02]} radius={0.12} smoothness={4} position={[0, 0, -0.015]}>
+            <RoundedBox args={[2.0, 0.32, 0.02]} radius={0.12} smoothness={4} position={[0, 0, -0.015]}>
               <meshStandardMaterial
                 color="#FFFFFF"
                 roughness={0.2}
@@ -294,14 +294,14 @@ function GalaxyScene({
             </RoundedBox>
             <Text
               position={[0, 0, 0.01]}
-              fontSize={0.12}
+              fontSize={0.11}
               color="#8D6E3B"
               anchorX="center"
               anchorY="middle"
               fontWeight="bold"
-              letterSpacing={0.1}
+              letterSpacing={0.08}
             >
-              GALAXY CORE
+              ABINESH ELANGOVAN
             </Text>
           </Billboard>
         </group>
@@ -350,7 +350,7 @@ export default function SkillsUniverseScene({
 
   return (
     <div
-      onMouseEnter={() => setCursor('drag', 'ORBIT')}
+      onMouseEnter={() => setCursor('drag', 'EXPLORE')}
       onMouseLeave={resetCursor}
       className="relative w-full h-[400px] sm:h-[480px] rounded-3xl bg-gradient-to-b from-white via-porcelain to-alabaster border border-sand shadow-pearl-lg overflow-hidden cursor-grab active:cursor-grabbing select-none"
     >
@@ -384,8 +384,8 @@ export default function SkillsUniverseScene({
       {/* Top Header Capsule Bar */}
       <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono">
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-sand shadow-pearl-sm text-titanium font-semibold backdrop-blur-md">
-          <OrbitIcon size={13} className="text-champagne-deep animate-spin" style={{ animationDuration: '8s' }} />
-          <span>3D Skills Galaxy &bull; Continuous Orbital Rotation</span>
+          <Cpu size={13} className="text-champagne-deep animate-pulse" />
+          <span>3D Interactive Architecture &bull; Technical Constellation</span>
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
@@ -395,7 +395,7 @@ export default function SkillsUniverseScene({
             className="px-3 py-1.5 rounded-full bg-white/90 border border-sand shadow-pearl-sm text-slate-dark hover:border-champagne hover:text-champagne-deep transition-colors backdrop-blur-md text-[11px]"
             title="Toggle Galaxy auto-rotation"
           >
-            {autoRotate ? 'Pause Orbit' : 'Resume Orbit'}
+            {autoRotate ? 'Pause Rotation' : 'Resume Rotation'}
           </button>
           <button
             type="button"
@@ -413,7 +413,7 @@ export default function SkillsUniverseScene({
       <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-slate-muted">
         <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-sand/70 backdrop-blur-sm shadow-xs">
           <span className="w-2 h-2 rounded-full bg-champagne animate-pulse" />
-          <span>Drag in any direction to explore 3D orbital space</span>
+          <span>Drag in any direction to explore 3D technical ecosystem</span>
         </div>
         <span className="hidden sm:inline-block text-[11px] text-champagne-deep font-semibold">
           Click any skill to inspect details below
