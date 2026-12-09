@@ -11,7 +11,8 @@ export type SkillCategoryId =
   | 'frontend'
   | 'backend'
   | 'databases'
-  | 'cloud';
+  | 'cloud'
+  | 'tools';
 
 export interface SkillNode {
   id: string;
@@ -175,6 +176,7 @@ export const PORTFOLIO_DATA = {
     { id: 'backend' as SkillCategoryId, label: 'Backend & Shopify' },
     { id: 'databases' as SkillCategoryId, label: 'Databases & ORM' },
     { id: 'cloud' as SkillCategoryId, label: 'Cloud & Infrastructure' },
+    { id: 'tools' as SkillCategoryId, label: 'AI & Dev Tools' },
   ],
 
   // Core technical capabilities and engineering competencies
@@ -432,6 +434,86 @@ export const PORTFOLIO_DATA = {
       usedIn: ['All Production Repositories & Open Source'],
       connections: ['vercel', 'nextjs'],
       accent: 'sand',
+    },
+
+    // --- PILLAR 05: AI & DEVELOPER TOOLS ---
+    {
+      id: 'gemini',
+      name: 'Google Gemini',
+      category: 'tools',
+      categoryLabel: 'AI & Dev Tools',
+      tagline: 'Multimodal AI & Engineering Copilot',
+      badge: 'PRODUCTION',
+      description:
+        'Leveraging Google Gemini models for rapid architecture design, debugging, multimodal asset workflows, and accelerated full-stack delivery.',
+      usedIn: ['AI-Assisted Full Stack Development', 'Portfolio & UI Engineering'],
+      connections: ['antigravity', 'cursor', 'nextjs'],
+      accent: 'gold',
+    },
+    {
+      id: 'antigravity',
+      name: 'Antigravity',
+      category: 'tools',
+      categoryLabel: 'AI & Dev Tools',
+      tagline: 'Agentic IDE & Autonomous Coding',
+      badge: 'PRODUCTION',
+      description:
+        'Building, refactoring, and shipping full-stack web applications using Antigravity agentic workflows, automated verification, and multi-file orchestration.',
+      usedIn: ['Full Stack Web Portals', 'Interactive 3D Portfolio'],
+      connections: ['gemini', 'claude', 'nextjs'],
+      accent: 'gold',
+    },
+    {
+      id: 'claude',
+      name: 'Claude',
+      category: 'tools',
+      categoryLabel: 'AI & Dev Tools',
+      tagline: 'Deep Code Reasoning & Refactoring',
+      badge: 'CORE',
+      description:
+        'Using Anthropic Claude for complex TypeScript architecture reviews, backend API logic, SQL query optimization, and clean code refactoring.',
+      usedIn: ['Shopify Backend Logic', 'Prisma & PostgreSQL Queries'],
+      connections: ['antigravity', 'cursor', 'typescript'],
+      accent: 'platinum',
+    },
+    {
+      id: 'cursor',
+      name: 'Cursor',
+      category: 'tools',
+      categoryLabel: 'AI & Dev Tools',
+      tagline: 'AI-Native Code Editor & Pair Programming',
+      badge: 'PRODUCTION',
+      description:
+        'Daily AI-accelerated development in Cursor with multi-file context, inline diffs, and rapid TypeScript/Next.js feature iteration.',
+      usedIn: ['YSInnovation Shopify Apps', 'Full Stack Development'],
+      connections: ['antigravity', 'claude', 'gemini'],
+      accent: 'sand',
+    },
+    {
+      id: 'vscode',
+      name: 'VS Code',
+      category: 'tools',
+      categoryLabel: 'AI & Dev Tools',
+      tagline: 'Primary IDE, Debugging & Extensions',
+      badge: 'CORE',
+      description:
+        'Core development environment for TypeScript, Next.js, Python, and Prisma workflows with integrated Git tooling and breakpoint debugging.',
+      usedIn: ['YSInnovation Production Apps', 'Python Full Stack Projects'],
+      connections: ['cursor', 'antigravity', 'git'],
+      accent: 'platinum',
+    },
+    {
+      id: 'postman',
+      name: 'Postman',
+      category: 'tools',
+      categoryLabel: 'AI & Dev Tools',
+      tagline: 'REST & GraphQL API Testing',
+      badge: 'PRODUCTION',
+      description:
+        'Testing Shopify GraphQL Admin API mutations, inspecting webhook payloads, and validating REST API endpoints across development and staging.',
+      usedIn: ['Shopify Webhook & GraphQL Pipelines', 'QSpiders REST APIs'],
+      connections: ['graphql', 'restapi', 'shopify'],
+      accent: 'gold',
     },
   ] as SkillNode[],
 

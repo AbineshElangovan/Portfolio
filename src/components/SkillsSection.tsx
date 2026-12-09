@@ -55,6 +55,13 @@ const PILLARS: PillarMeta[] = [
     tagline: 'AWS production services (Amplify, SES, IAM, S3, EC2), Vercel global edge & Git flow',
     icon: Cloud,
   },
+  {
+    id: 'tools',
+    code: 'PILLAR 05',
+    title: 'AI & Modern Developer Tools',
+    tagline: 'Agentic & AI-accelerated engineering with Google Gemini, Antigravity, Claude & Cursor',
+    icon: Sparkles,
+  },
 ];
 
 export default function SkillsSection() {
@@ -106,18 +113,18 @@ export default function SkillsSection() {
               Engineering <span className="italic luxury-gold-text">Pillars & Stack</span>
             </h2>
             <p className="text-slate-muted text-sm sm:text-base leading-relaxed font-sans">
-              Organized across 4 core engineering domains: Custom Shopify Commerce, Modern Next.js Full Stack, Database & ORM Architectures, and Cloud Infrastructure.
+              Organized across {PILLARS.length} core engineering domains: Custom Shopify Commerce, Modern Next.js Full Stack, Database &amp; ORM Architectures, Cloud Infrastructure, and AI Developer Tools.
             </p>
           </div>
 
           {/* Quick Metrics Capsule */}
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
             <div className="px-3.5 py-2 rounded-2xl bg-white border border-sand shadow-pearl-sm flex items-center gap-2">
-              <span className="text-champagne-deep font-bold">4</span>
+              <span className="text-champagne-deep font-bold">{PILLARS.length}</span>
               <span className="text-slate-muted">Engineering Pillars</span>
             </div>
             <div className="px-3.5 py-2 rounded-2xl bg-white border border-sand shadow-pearl-sm flex items-center gap-2">
-              <span className="text-champagne-deep font-bold">19</span>
+              <span className="text-champagne-deep font-bold">{PORTFOLIO_DATA.skills.length}</span>
               <span className="text-slate-muted">Production Tech</span>
             </div>
             <div className="px-3.5 py-2 rounded-2xl bg-white border border-sand shadow-pearl-sm flex items-center gap-2">

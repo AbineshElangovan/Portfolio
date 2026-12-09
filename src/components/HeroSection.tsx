@@ -135,6 +135,9 @@ export default function HeroSection() {
                   <div>
                     <span className="font-semibold text-titanium">Cloud:</span> AWS (Amplify, SES, IAM, S3, SQS, EC2), Vercel &amp; Git
                   </div>
+                  <div>
+                    <span className="font-semibold text-titanium">AI &amp; Tools:</span> Google Gemini, Antigravity, Claude, Cursor, VS Code &amp; Postman
+                  </div>
                 </div>
               </div>
               <span className="block h-[1.5px] w-0 group-hover:w-full bg-champagne transition-all duration-300 mt-1" />
