@@ -92,24 +92,101 @@ export async function POST(req: NextRequest) {
           },
         });
 
+        const formattedTime = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date(record.receivedAt)) + ' IST';
+
         await transporter.sendMail({
-          from: `"Portfolio Contact — ${name.replace(/"/g, '')}" <${gmailUser}>`,
+          from: `"Abinesh Portfolio • ${name.replace(/"/g, '')}" <${gmailUser}>`,
           to: contactToEmail,
           replyTo: `${name.replace(/"/g, '')} <${email}>`,
-          subject: `[Portfolio] ${record.subject} — ${name}`,
-          text: `New Portfolio Inquiry\n\nFrom: ${name} <${email}>\nSubject: ${record.subject}\nReceived: ${record.receivedAt}\n\nMessage:\n${message}`,
+          subject: `[Portfolio Inquiry] ${name} — ${record.subject}`,
+          text: `NEW PORTFOLIO INQUIRY\n\nName: ${name}\nEmail: ${email}\nTime: ${formattedTime}\nSubject: ${record.subject}\n\nMessage:\n${message}`,
           html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #E5DCCD; border-radius: 12px; overflow: hidden; background: #FAF8F4;">
-              <div style="background: #1B2027; color: #FAF8F4; padding: 20px 24px;">
-                <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #C9A66B;">New Portfolio Inquiry</div>
-                <h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 600;">${escapeHtml(record.subject)}</h2>
-              </div>
-              <div style="padding: 24px; color: #1B2027; line-height: 1.6;">
-                <p style="margin: 0 0 8px;"><strong>Name:</strong> ${escapeHtml(name)}</p>
-                <p style="margin: 0 0 8px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #92713D;">${escapeHtml(email)}</a></p>
-                <p style="margin: 0 0 16px;"><strong>Received:</strong> ${escapeHtml(record.receivedAt)}</p>
-                <div style="padding: 16px; background: #FFFFFF; border: 1px solid #E5DCCD; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(message)}</div>
-              </div>
+            <div style="margin:0;padding:24px 12px;background:#F4EFE6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E5DCCD;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(27,32,39,0.06);">
+                <tr>
+                  <td style="background:#FAF8F4;padding:22px 26px;border-bottom:2px solid #C9A66B;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="vertical-align:middle;">
+                          <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#EFE5D3;color:#8D6E3B;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;">
+                            Abinesh Elangovan &bull; Portfolio Inquiry
+                          </span>
+                          <h1 style="margin:10px 0 0;font-size:20px;line-height:1.3;color:#1B2027;font-weight:700;">
+                            ${escapeHtml(record.subject)}
+                          </h1>
+                        </td>
+                        <td align="right" style="vertical-align:top;">
+                          <div style="width:40px;height:40px;border-radius:12px;background:#C9A66B;color:#FFFFFF;font-weight:700;font-size:15px;line-height:40px;text-align:center;font-family:Georgia,serif;">
+                            AE
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:22px 26px 8px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FAF8F4;border:1px solid #EAE2D3;border-radius:12px;">
+                      <tr>
+                        <td style="padding:14px 18px;border-bottom:1px solid #EAE2D3;width:110px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8D6E3B;">
+                          Name
+                        </td>
+                        <td style="padding:14px 18px;border-bottom:1px solid #EAE2D3;font-size:15px;font-weight:600;color:#1B2027;">
+                          ${escapeHtml(name)}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:14px 18px;border-bottom:1px solid #EAE2D3;width:110px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8D6E3B;">
+                          Email
+                        </td>
+                        <td style="padding:14px 18px;border-bottom:1px solid #EAE2D3;font-size:14px;">
+                          <a href="mailto:${escapeHtml(email)}" style="color:#92713D;font-weight:600;text-decoration:none;">
+                            ${escapeHtml(email)}
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:14px 18px;width:110px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8D6E3B;">
+                          Time
+                        </td>
+                        <td style="padding:14px 18px;font-size:13px;color:#475569;font-weight:500;">
+                          ${escapeHtml(formattedTime)}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:16px 26px 24px;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#8D6E3B;margin-bottom:8px;">
+                      Message
+                    </div>
+                    <div style="padding:16px 18px;background:#FAF8F4;border-left:4px solid #C9A66B;border-radius:8px;color:#1B2027;font-size:14px;line-height:1.65;white-space:pre-wrap;">${escapeHtml(message)}</div>
+
+                    <div style="margin-top:20px;">
+                      <a href="mailto:${escapeHtml(email)}?subject=${encodeURIComponent(`Re: ${record.subject}`)}" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#C9A66B;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;">
+                        Reply to ${escapeHtml(name)} &rarr;
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:14px 26px;background:#FAF8F4;border-top:1px solid #EAE2D3;font-size:11px;color:#64748B;text-align:center;">
+                    Received directly from Abinesh Elangovan&rsquo;s Portfolio Contact Form
+                  </td>
+                </tr>
+              </table>
             </div>
           `,
         });
